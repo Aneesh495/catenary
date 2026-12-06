@@ -3,4 +3,4 @@
 
 doFile("src/cli/CommandLine.io")
 
-CommandLine execute(System args)
+System exit(CommandLine execute(System args))

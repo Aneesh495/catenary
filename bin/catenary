@@ -10,4 +10,6 @@ if ! command -v io &> /dev/null; then
     exit 1
 fi
 
-exec io "$SCRIPT_DIR/src/catenary.io" "$@"
+# Homebrew Io can only read paths relative to its preopened working directory.
+cd -- "$SCRIPT_DIR" || exit 1
+exec io src/catenary.io "$@"

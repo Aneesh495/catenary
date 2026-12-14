@@ -39,6 +39,12 @@ class TestPycatenary(unittest.TestCase):
         mean_f = EN50318Analyzer.mean(forces)
         self.assertGreater(mean_f, 10.0)
 
+    def test_simulation_keeps_last_whole_decimal_step(self):
+        self.assertEqual(len(self.engine.simulate(duration_s=0.3, dt=0.1)), 3)
+
+    def test_simulation_does_not_round_up_partial_step(self):
+        self.assertEqual(len(self.engine.simulate(duration_s=0.29, dt=0.1)), 2)
+
     def test_analyzer_compliance(self):
         mock_forces = [125.0 + (5.0 if i % 2 == 0 else -5.0) for i in range(100)]
         results = EN50318Analyzer.evaluate_compliance(mock_forces, speed_kmh=300.0)

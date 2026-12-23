@@ -5,6 +5,7 @@ engine.py: Python wrapper for libcatenary C ABI and Io driver.
 import ctypes
 import os
 import sys
+from fractions import Fraction
 from typing import List, Tuple, Optional
 
 class CatenaryEngine:
@@ -62,7 +63,10 @@ class CatenaryEngine:
         return self._lib.catenary_get_head_height(self._ctx) if self._ctx else 5.30
 
     def simulate(self, duration_s: float, dt: float = 0.001) -> List[float]:
-        steps = int(duration_s / dt)
+        """Advance only complete time steps, interpreting seconds as decimal inputs."""
+        # Count with exact decimal ratios rather than rounding a binary float
+        # division down (e.g. 0.3 / 0.1 is 2.9999999999999996).
+        steps = int(Fraction(str(duration_s)) / Fraction(str(dt)))
         forces = []
         for _ in range(steps):
             f = self.step(dt)
